@@ -1,0 +1,17 @@
+event2/dumps/
+event2/*.dat
+event2/*.log
+event2/*.out
+event2/e2*
+event2/*_core.f
+event2/event2_03.f
+event2/gbook.f
+__pycache__/
+.claude/
+runs/
+.notebook_backups/
+**/old/
+Figures/
+data/*
+!data/soft_table_qqg.npz
+*.so
