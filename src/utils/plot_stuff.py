@@ -1,15 +1,18 @@
 import os
 import matplotlib.pyplot as plt
-from rikabplotlib.plot_utils import badge, BLUE, GREEN, ORANGE, PURPLE, RED, DARK
+from rikabplotlib.plot_utils import badge, ORANGE, PURPLE, DARK
 
 # colors of the two smearings
-smearing_colors = {"Logs Only": ORANGE, "Leading Power": BLUE}
+smearing_colors = {"Logs Only": "#4A78A8", "Leading Power": "#E3A33B"}
 
 # colors of the flat and log samplers
 sampler_colors = {"Flat": PURPLE, "Log": ORANGE}
 
 # colors of the cross section pieces
-piece_colors = {"Unresolved": BLUE, "Resolved": RED, "Two Parton": BLUE, "Three Parton": GREEN, "Four Parton": RED, "Total": DARK}
+piece_colors = {"Unresolved": "cornflowerblue", "Resolved": "lightcoral", "Two Parton": "cornflowerblue", "Three Parton": "lightcoral", "Four Parton": "sandybrown", "Total": DARK}
+
+# title color of a label block with no smearing line
+DARK_RED = "darkred"
 
 # smearing radius axis
 radius_label = r"Smearing Radius $x = 2d^2/Q^2$"
@@ -89,11 +92,14 @@ def flush_colorbar(fig, mappable, label, top, bottom=None):
 corners = {"upper left": ((0.04, 0.96), (0, 1)), "upper right": ((0.96, 0.96), (1, 1)), "lower left": ((0.04, 0.04), (0, 0)), "lower right": ((0.96, 0.04), (1, 0)), "above": ((0.0, 1.02), (0, 0))}
 
 
-# label block in one corner with a bold first line in title_color
-def label_block(ax, lines, corner, title_color=DARK):
+# label block in one corner with one colored line
+def label_block(ax, lines, corner, title_color=DARK, colored=0):
 
-    # position, colors, and weights of the lines
+    # one colored line
+    colors = [DARK_RED] + [DARK] * (len(lines) - 1)
+    colors[colored] = title_color
+
+    # position and weights of the lines
     xy, loc = corners[corner]
-    colors = [title_color] + [DARK] * (len(lines) - 1)
     weights = ["bold"] + ["normal"] * (len(lines) - 1)
     return badge(ax, lines, xy=xy, loc=loc, colors=colors, weights=weights)
